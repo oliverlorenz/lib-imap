@@ -1,3 +1,10 @@
+## [1.1.0](https://github.com/oliverlorenz/lib-imap/compare/v1.0.0...v1.1.0) (2026-05-28)
+
+### Features
+
+* **message:** add full search filter support to fetchMessages ([1aff4e4](https://github.com/oliverlorenz/lib-imap/commit/1aff4e48d8fbd0673f6adb479c0c207de402397e))
+* **message:** add since option to fetchMessages for date-based filtering ([0bb18ff](https://github.com/oliverlorenz/lib-imap/commit/0bb18ffafdf19af5d661edb56314de8be86fe186))
+
 ## 1.0.0 (2026-05-28)
 
 ### Features
