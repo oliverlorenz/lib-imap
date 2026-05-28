@@ -16,9 +16,7 @@ export class MessageService {
     mailbox: string,
     options?: FetchMessagesOptions,
   ): Promise<MessageDto[] | undefined> {
-    const range: SearchObject | string = options?.since
-      ? { since: options.since }
-      : (options?.range ?? '1:*');
+    const range = this.buildFetchRange(options);
     const lock = await this.client.getMailboxLock(mailbox);
     try {
       const messages = await this.client.fetchAll(
@@ -81,5 +79,33 @@ export class MessageService {
     } finally {
       lock.release();
     }
+  }
+
+  private buildFetchRange(options?: FetchMessagesOptions): SearchObject | string {
+    const searchFilters: SearchObject = {};
+
+    if (options?.since !== undefined) searchFilters.since = options.since;
+    if (options?.before !== undefined) searchFilters.before = options.before;
+    if (options?.on !== undefined) searchFilters.on = options.on;
+    if (options?.sentSince !== undefined) searchFilters.sentSince = options.sentSince;
+    if (options?.sentBefore !== undefined) searchFilters.sentBefore = options.sentBefore;
+    if (options?.sentOn !== undefined) searchFilters.sentOn = options.sentOn;
+    if (options?.seen !== undefined) searchFilters.seen = options.seen;
+    if (options?.flagged !== undefined) searchFilters.flagged = options.flagged;
+    if (options?.answered !== undefined) searchFilters.answered = options.answered;
+    if (options?.from !== undefined) searchFilters.from = options.from;
+    if (options?.to !== undefined) searchFilters.to = options.to;
+    if (options?.cc !== undefined) searchFilters.cc = options.cc;
+    if (options?.subject !== undefined) searchFilters.subject = options.subject;
+    if (options?.text !== undefined) searchFilters.text = options.text;
+    if (options?.body !== undefined) searchFilters.body = options.body;
+    if (options?.larger !== undefined) searchFilters.larger = options.larger;
+    if (options?.smaller !== undefined) searchFilters.smaller = options.smaller;
+
+    if (Object.keys(searchFilters).length > 0) {
+      return searchFilters;
+    }
+
+    return options?.range ?? '1:*';
   }
 }
