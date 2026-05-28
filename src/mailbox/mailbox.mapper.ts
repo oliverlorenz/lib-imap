@@ -2,7 +2,7 @@ import type { ListResponse } from 'imapflow';
 import type { MailboxDto } from './mailbox.types';
 
 export class MailboxMapper {
-  toMailboxDto(listResponse: ListResponse): MailboxDto {
+  public toMailboxDto(listResponse: ListResponse): MailboxDto {
     return {
       path: listResponse.path,
       name: listResponse.name,

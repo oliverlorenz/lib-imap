@@ -50,7 +50,9 @@ describe('MessageMapper', () => {
     it('should return undefined fields when envelope is missing', () => {
       const { envelope: _envelope, ...messageWithoutEnvelope } = FETCH_MESSAGE_OBJECT_MOCK;
 
-      const result = mapper.toMessageDto(messageWithoutEnvelope as typeof FETCH_MESSAGE_OBJECT_MOCK);
+      const result = mapper.toMessageDto(
+        messageWithoutEnvelope as typeof FETCH_MESSAGE_OBJECT_MOCK,
+      );
 
       expect(result.subject).toBeUndefined();
       expect(result.from).toBeUndefined();

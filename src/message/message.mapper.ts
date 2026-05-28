@@ -2,7 +2,7 @@ import type { FetchMessageObject, MessageAddressObject } from 'imapflow';
 import type { EmailAddressDto, MessageDto } from './message.types';
 
 export class MessageMapper {
-  toMessageDto(fetchMessageObject: FetchMessageObject): MessageDto {
+  public toMessageDto(fetchMessageObject: FetchMessageObject): MessageDto {
     return {
       uid: fetchMessageObject.uid,
       seq: fetchMessageObject.seq,

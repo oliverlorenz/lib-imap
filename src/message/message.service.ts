@@ -8,15 +8,22 @@ export class MessageService {
     private readonly mapper: MessageMapper = new MessageMapper(),
   ) {}
 
-  static create(client: ImapFlow): MessageService {
+  public static create(client: ImapFlow): MessageService {
     return new MessageService(client);
   }
 
-  async fetchMessages(mailbox: string, options?: FetchMessagesOptions): Promise<MessageDto[] | undefined> {
+  public async fetchMessages(
+    mailbox: string,
+    options?: FetchMessagesOptions,
+  ): Promise<MessageDto[] | undefined> {
     const range = options?.range ?? '1:*';
     const lock = await this.client.getMailboxLock(mailbox);
     try {
-      const messages = await this.client.fetchAll(range, { uid: true, flags: true, envelope: true }, { uid: options?.byUid });
+      const messages = await this.client.fetchAll(
+        range,
+        { uid: true, flags: true, envelope: true },
+        { uid: options?.byUid },
+      );
       if (messages.length === 0) return undefined;
       return messages.map((msg) => this.mapper.toMessageDto(msg));
     } finally {
@@ -24,13 +31,17 @@ export class MessageService {
     }
   }
 
-  async fetchMessagesOrFail(mailbox: string, options?: FetchMessagesOptions): Promise<MessageDto[]> {
+  public async fetchMessagesOrFail(
+    mailbox: string,
+    options?: FetchMessagesOptions,
+  ): Promise<MessageDto[]> {
     const result = await this.fetchMessages(mailbox, options);
-    if (!result) throw new Error(`Failed to fetch messages from mailbox "${mailbox}": no messages returned`);
+    if (!result)
+      throw new Error(`Failed to fetch messages from mailbox "${mailbox}": no messages returned`);
     return result;
   }
 
-  async markMessageAsRead(mailbox: string, uid: number): Promise<void> {
+  public async markMessageAsRead(mailbox: string, uid: number): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
       await this.client.messageFlagsAdd(uid.toString(), ['\\Seen'], { uid: true });
@@ -39,7 +50,7 @@ export class MessageService {
     }
   }
 
-  async markMessageAsUnread(mailbox: string, uid: number): Promise<void> {
+  public async markMessageAsUnread(mailbox: string, uid: number): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
       await this.client.messageFlagsRemove(uid.toString(), ['\\Seen'], { uid: true });
@@ -48,7 +59,7 @@ export class MessageService {
     }
   }
 
-  async deleteMessage(mailbox: string, uid: number): Promise<void> {
+  public async deleteMessage(mailbox: string, uid: number): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
       await this.client.messageDelete(uid.toString(), { uid: true });
@@ -57,7 +68,11 @@ export class MessageService {
     }
   }
 
-  async moveMessage(mailbox: string, uid: number, destinationMailbox: string): Promise<void> {
+  public async moveMessage(
+    mailbox: string,
+    uid: number,
+    destinationMailbox: string,
+  ): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
       await this.client.messageMove(uid.toString(), destinationMailbox, { uid: true });

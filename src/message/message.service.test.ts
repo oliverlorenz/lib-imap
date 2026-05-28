@@ -51,7 +51,11 @@ describe('MessageService', () => {
 
       await service.fetchMessages('INBOX');
 
-      expect(mockClient.fetchAll).toHaveBeenCalledWith('1:*', expect.any(Object), expect.any(Object));
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        '1:*',
+        expect.any(Object),
+        expect.any(Object),
+      );
     });
 
     it('should use custom range when provided', async () => {
@@ -59,7 +63,11 @@ describe('MessageService', () => {
 
       await service.fetchMessages('INBOX', { range: '1:50' });
 
-      expect(mockClient.fetchAll).toHaveBeenCalledWith('1:50', expect.any(Object), expect.any(Object));
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        '1:50',
+        expect.any(Object),
+        expect.any(Object),
+      );
     });
 
     it('should release lock even when fetchAll throws', async () => {
@@ -83,7 +91,9 @@ describe('MessageService', () => {
     it('should throw error when no messages are found', async () => {
       mockClient.fetchAll.mockResolvedValue([]);
 
-      await expect(service.fetchMessagesOrFail('INBOX')).rejects.toThrow('Failed to fetch messages from mailbox "INBOX"');
+      await expect(service.fetchMessagesOrFail('INBOX')).rejects.toThrow(
+        'Failed to fetch messages from mailbox "INBOX"',
+      );
     });
   });
 

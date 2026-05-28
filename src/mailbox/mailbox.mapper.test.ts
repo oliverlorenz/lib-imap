@@ -16,7 +16,10 @@ describe('MailboxMapper', () => {
     });
 
     it('should convert flags Set to string array', () => {
-      const listResponse = { ...LIST_RESPONSE_INBOX_MOCK, flags: new Set(['\\Noselect', '\\HasChildren']) };
+      const listResponse = {
+        ...LIST_RESPONSE_INBOX_MOCK,
+        flags: new Set(['\\Noselect', '\\HasChildren']),
+      };
 
       const result = mapper.toMailboxDto(listResponse);
 
@@ -25,9 +28,12 @@ describe('MailboxMapper', () => {
     });
 
     it('should map specialUse as undefined when not present', () => {
-      const { specialUse: _specialUse, ...listResponseWithoutSpecialUse } = LIST_RESPONSE_INBOX_MOCK;
+      const { specialUse: _specialUse, ...listResponseWithoutSpecialUse } =
+        LIST_RESPONSE_INBOX_MOCK;
 
-      const result = mapper.toMailboxDto(listResponseWithoutSpecialUse as typeof LIST_RESPONSE_INBOX_MOCK);
+      const result = mapper.toMailboxDto(
+        listResponseWithoutSpecialUse as typeof LIST_RESPONSE_INBOX_MOCK,
+      );
 
       expect(result.specialUse).toBeUndefined();
     });
