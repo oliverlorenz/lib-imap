@@ -70,6 +70,242 @@ describe('MessageService', () => {
       );
     });
 
+    it('should use SearchObject with since when provided', async () => {
+      const since = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { since });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { since },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with before when provided', async () => {
+      const before = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { before });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { before },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with on when provided', async () => {
+      const on = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { on });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { on },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with sentSince when provided', async () => {
+      const sentSince = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { sentSince });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { sentSince },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with sentBefore when provided', async () => {
+      const sentBefore = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { sentBefore });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { sentBefore },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with sentOn when provided', async () => {
+      const sentOn = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { sentOn });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { sentOn },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with seen: false when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { seen: false });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { seen: false },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with flagged when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { flagged: true });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { flagged: true },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with answered when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { answered: true });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { answered: true },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with from when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { from: 'sender@example.com' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { from: 'sender@example.com' },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with to when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { to: 'receiver@example.com' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { to: 'receiver@example.com' },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with cc when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { cc: 'copy@example.com' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { cc: 'copy@example.com' },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with subject when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { subject: 'Invoice' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { subject: 'Invoice' },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with text when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { text: 'payment due' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { text: 'payment due' },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with body when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { body: 'hello world' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { body: 'hello world' },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with larger when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { larger: 10000 });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { larger: 10000 },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use SearchObject with smaller when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { smaller: 5000 });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { smaller: 5000 },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should combine multiple search filters into a single SearchObject', async () => {
+      const since = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { since, from: 'boss@example.com', seen: false });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { since, from: 'boss@example.com', seen: false },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should ignore range when search filters are provided', async () => {
+      const since = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { since, range: '1:10' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { since },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
     it('should release lock even when fetchAll throws', async () => {
       mockClient.fetchAll.mockRejectedValue(new Error('Connection error'));
 
