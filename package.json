@@ -1,5 +1,5 @@
 {
-  "name": "@oliverlorenz/<REPO_NAME>",
+  "name": "@oliverlorenz/lib-imap",
   "version": "1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,15 +21,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oliverlorenz/<REPO_NAME>.git"
+    "url": "git+https://github.com/oliverlorenz/lib-imap.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/oliverlorenz/<REPO_NAME>/issues"
+    "url": "https://github.com/oliverlorenz/lib-imap/issues"
   },
-  "homepage": "https://github.com/oliverlorenz/<REPO_NAME>#readme",
+  "homepage": "https://github.com/oliverlorenz/lib-imap#readme",
   "description": "",
   "engines": {
     "node": ">=22.0.0"
@@ -55,10 +55,13 @@
     "semantic-release": "^25.0.3",
     "ts-jest": "^29.4.11",
     "typescript": "^6.0.3",
-    "typescript-strict-plugin": "^2.4.4"
+    "typescript-strict-plugin": "^2.4.4",
+    "jest-mock-extended": "^4.0.0"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
-  "dependencies": {}
+  "dependencies": {
+    "imapflow": "^1.0.182"
+  }
 }

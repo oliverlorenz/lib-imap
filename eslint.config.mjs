@@ -21,6 +21,7 @@ export default [
   },
   ...compat.extends('prettier'),
   {
+    files: ['**/*.ts'],
     plugins: {
       '@typescript-eslint': typescriptEslint,
       'check-file': checkFileEslint,

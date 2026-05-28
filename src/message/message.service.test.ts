@@ -1,0 +1,171 @@
+import { mock } from 'jest-mock-extended';
+import type { ImapFlow, MailboxLockObject } from 'imapflow';
+import { MessageMapper } from './message.mapper';
+import { MessageService } from './message.service';
+import { FETCH_MESSAGE_OBJECT_MOCK, MESSAGE_DTO_MOCK } from './message.mocks';
+
+describe('MessageService', () => {
+  let mockClient: ReturnType<typeof mock<ImapFlow>>;
+  let mockMapper: ReturnType<typeof mock<MessageMapper>>;
+  let mockLock: ReturnType<typeof mock<MailboxLockObject>>;
+  let service: MessageService;
+
+  beforeEach(() => {
+    mockClient = mock<ImapFlow>();
+    mockMapper = mock<MessageMapper>();
+    mockLock = mock<MailboxLockObject>();
+    mockClient.getMailboxLock.mockResolvedValue(mockLock);
+    service = new MessageService(mockClient, mockMapper);
+  });
+
+  describe('create', () => {
+    it('should create a MessageService instance with the given client', () => {
+      const createdService = MessageService.create(mockClient);
+
+      expect(createdService).toBeInstanceOf(MessageService);
+    });
+  });
+
+  describe('fetchMessages', () => {
+    it('should return mapped messages when messages are found', async () => {
+      mockClient.fetchAll.mockResolvedValue([FETCH_MESSAGE_OBJECT_MOCK]);
+      mockMapper.toMessageDto.mockReturnValue(MESSAGE_DTO_MOCK);
+
+      const result = await service.fetchMessages('INBOX');
+
+      expect(result).toEqual([MESSAGE_DTO_MOCK]);
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should return undefined when no messages are found', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      const result = await service.fetchMessages('INBOX');
+
+      expect(result).toBeUndefined();
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should use default range 1:* when no options provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX');
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        '1:*',
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should use custom range when provided', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { range: '1:50' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        '1:50',
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should release lock even when fetchAll throws', async () => {
+      mockClient.fetchAll.mockRejectedValue(new Error('Connection error'));
+
+      await expect(service.fetchMessages('INBOX')).rejects.toThrow('Connection error');
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
+  describe('fetchMessagesOrFail', () => {
+    it('should return messages when found', async () => {
+      mockClient.fetchAll.mockResolvedValue([FETCH_MESSAGE_OBJECT_MOCK]);
+      mockMapper.toMessageDto.mockReturnValue(MESSAGE_DTO_MOCK);
+
+      const result = await service.fetchMessagesOrFail('INBOX');
+
+      expect(result).toEqual([MESSAGE_DTO_MOCK]);
+    });
+
+    it('should throw error when no messages are found', async () => {
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await expect(service.fetchMessagesOrFail('INBOX')).rejects.toThrow(
+        'Failed to fetch messages from mailbox "INBOX"',
+      );
+    });
+  });
+
+  describe('markMessageAsRead', () => {
+    it('should add \\Seen flag using UID', async () => {
+      mockClient.messageFlagsAdd.mockResolvedValue(true);
+
+      await service.markMessageAsRead('INBOX', 42);
+
+      expect(mockClient.messageFlagsAdd).toHaveBeenCalledWith('42', ['\\Seen'], { uid: true });
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should release lock even when operation throws', async () => {
+      mockClient.messageFlagsAdd.mockRejectedValue(new Error('Server error'));
+
+      await expect(service.markMessageAsRead('INBOX', 42)).rejects.toThrow('Server error');
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
+  describe('markMessageAsUnread', () => {
+    it('should remove \\Seen flag using UID', async () => {
+      mockClient.messageFlagsRemove.mockResolvedValue(true);
+
+      await service.markMessageAsUnread('INBOX', 42);
+
+      expect(mockClient.messageFlagsRemove).toHaveBeenCalledWith('42', ['\\Seen'], { uid: true });
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should release lock even when operation throws', async () => {
+      mockClient.messageFlagsRemove.mockRejectedValue(new Error('Server error'));
+
+      await expect(service.markMessageAsUnread('INBOX', 42)).rejects.toThrow('Server error');
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
+  describe('deleteMessage', () => {
+    it('should delete message by UID', async () => {
+      mockClient.messageDelete.mockResolvedValue(true);
+
+      await service.deleteMessage('INBOX', 42);
+
+      expect(mockClient.messageDelete).toHaveBeenCalledWith('42', { uid: true });
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should release lock even when delete throws', async () => {
+      mockClient.messageDelete.mockRejectedValue(new Error('Delete error'));
+
+      await expect(service.deleteMessage('INBOX', 42)).rejects.toThrow('Delete error');
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
+  describe('moveMessage', () => {
+    it('should move message to destination mailbox by UID', async () => {
+      mockClient.messageMove.mockResolvedValue({ path: 'INBOX', destination: 'Archive' });
+
+      await service.moveMessage('INBOX', 42, 'Archive');
+
+      expect(mockClient.messageMove).toHaveBeenCalledWith('42', 'Archive', { uid: true });
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should release lock even when move throws', async () => {
+      mockClient.messageMove.mockRejectedValue(new Error('Move error'));
+
+      await expect(service.moveMessage('INBOX', 42, 'Archive')).rejects.toThrow('Move error');
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+});
