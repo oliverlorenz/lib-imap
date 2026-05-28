@@ -17,4 +17,5 @@ export interface MessageDto {
 export interface FetchMessagesOptions {
   range?: string;
   byUid?: boolean;
+  since?: Date;
 }

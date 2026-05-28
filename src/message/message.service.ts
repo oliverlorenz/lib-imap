@@ -1,4 +1,4 @@
-import type { ImapFlow } from 'imapflow';
+import type { ImapFlow, SearchObject } from 'imapflow';
 import { MessageMapper } from './message.mapper';
 import type { FetchMessagesOptions, MessageDto } from './message.types';
 
@@ -16,7 +16,9 @@ export class MessageService {
     mailbox: string,
     options?: FetchMessagesOptions,
   ): Promise<MessageDto[] | undefined> {
-    const range = options?.range ?? '1:*';
+    const range: SearchObject | string = options?.since
+      ? { since: options.since }
+      : (options?.range ?? '1:*');
     const lock = await this.client.getMailboxLock(mailbox);
     try {
       const messages = await this.client.fetchAll(

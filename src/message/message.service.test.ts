@@ -70,6 +70,32 @@ describe('MessageService', () => {
       );
     });
 
+    it('should use since as SearchObject when provided', async () => {
+      const since = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { since });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { since },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
+    it('should prioritize since over range when both are provided', async () => {
+      const since = new Date('2024-01-14T10:00:00Z');
+      mockClient.fetchAll.mockResolvedValue([]);
+
+      await service.fetchMessages('INBOX', { since, range: '1:10' });
+
+      expect(mockClient.fetchAll).toHaveBeenCalledWith(
+        { since },
+        expect.any(Object),
+        expect.any(Object),
+      );
+    });
+
     it('should release lock even when fetchAll throws', async () => {
       mockClient.fetchAll.mockRejectedValue(new Error('Connection error'));
 
