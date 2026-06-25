@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/oliverlorenz/lib-imap/compare/v1.1.0...v1.2.0) (2026-06-25)
+
+### Features
+
+* add addFlag and removeFlag methods to MessageService ([5a46911](https://github.com/oliverlorenz/lib-imap/commit/5a46911355400ecc77607c5227b5444e78eb5f64)), closes [#16](https://github.com/oliverlorenz/lib-imap/issues/16)
+
 ## [1.1.0](https://github.com/oliverlorenz/lib-imap/compare/v1.0.0...v1.1.0) (2026-05-28)
 
 ### Features
