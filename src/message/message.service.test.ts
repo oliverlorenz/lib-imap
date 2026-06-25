@@ -369,6 +369,48 @@ describe('MessageService', () => {
     });
   });
 
+  describe('addFlag', () => {
+    it('should add the given flag using UID', async () => {
+      mockClient.messageFlagsAdd.mockResolvedValue(true);
+
+      await service.addFlag('INBOX', 123, 'Loeschkandidat');
+
+      expect(mockClient.messageFlagsAdd).toHaveBeenCalledWith('123', ['Loeschkandidat'], {
+        uid: true,
+      });
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should release lock even when operation throws', async () => {
+      mockClient.messageFlagsAdd.mockRejectedValue(new Error('Server error'));
+
+      await expect(service.addFlag('INBOX', 123, 'Loeschkandidat')).rejects.toThrow('Server error');
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
+  describe('removeFlag', () => {
+    it('should remove the given flag using UID', async () => {
+      mockClient.messageFlagsRemove.mockResolvedValue(true);
+
+      await service.removeFlag('INBOX', 123, 'Loeschkandidat');
+
+      expect(mockClient.messageFlagsRemove).toHaveBeenCalledWith('123', ['Loeschkandidat'], {
+        uid: true,
+      });
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should release lock even when operation throws', async () => {
+      mockClient.messageFlagsRemove.mockRejectedValue(new Error('Server error'));
+
+      await expect(service.removeFlag('INBOX', 123, 'Loeschkandidat')).rejects.toThrow(
+        'Server error',
+      );
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
   describe('deleteMessage', () => {
     it('should delete message by UID', async () => {
       mockClient.messageDelete.mockResolvedValue(true);
