@@ -1,3 +1,5 @@
+export type MessageSequence = number | number[] | string;
+
 export interface EmailAddressDto {
   name?: string;
   address?: string;

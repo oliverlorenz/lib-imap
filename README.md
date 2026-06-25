@@ -32,20 +32,30 @@ await service.markMessageAsUnread('INBOX', uid);
 
 #### Add / remove a flag
 
-Sets or removes an arbitrary IMAP flag on a message (maps to `UID STORE uid +FLAGS (flag)`):
+Sets or removes an arbitrary IMAP flag (maps to `UID STORE … +FLAGS (flag)`). The second argument accepts a single UID, an array of UIDs, or a raw IMAP sequence range string:
 
 ```ts
+// single UID
 await service.addFlag('INBOX', 123, 'Loeschkandidat');
 await service.removeFlag('INBOX', 123, 'Loeschkandidat');
 
-// Standard IMAP system flags work too
-await service.addFlag('INBOX', 123, '\\Flagged');
-await service.removeFlag('INBOX', 123, '\\Flagged');
+// multiple UIDs
+await service.addFlag('INBOX', [1, 2, 3], '\\Flagged');
+
+// sequence range
+await service.addFlag('INBOX', '1:100', 'Loeschkandidat');
 ```
 
-#### Delete / move a message
+#### Delete / move messages
+
+The same `MessageSequence` type (`number | number[] | string`) applies to `deleteMessage` and `moveMessage`:
 
 ```ts
-await service.deleteMessage('INBOX', uid);
-await service.moveMessage('INBOX', uid, 'Archive');
+await service.deleteMessage('INBOX', 42);
+await service.deleteMessage('INBOX', [1, 2, 3]);
+await service.deleteMessage('INBOX', '1:50');
+
+await service.moveMessage('INBOX', 42, 'Archive');
+await service.moveMessage('INBOX', [1, 2, 3], 'Archive');
+await service.moveMessage('INBOX', '1:50', 'Archive');
 ```

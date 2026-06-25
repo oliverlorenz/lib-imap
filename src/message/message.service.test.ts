@@ -370,7 +370,7 @@ describe('MessageService', () => {
   });
 
   describe('addFlag', () => {
-    it('should add the given flag using UID', async () => {
+    it('should add the given flag for a single UID', async () => {
       mockClient.messageFlagsAdd.mockResolvedValue(true);
 
       await service.addFlag('INBOX', 123, 'Loeschkandidat');
@@ -379,6 +379,26 @@ describe('MessageService', () => {
         uid: true,
       });
       expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should add the given flag for multiple UIDs', async () => {
+      mockClient.messageFlagsAdd.mockResolvedValue(true);
+
+      await service.addFlag('INBOX', [1, 2, 3], 'Loeschkandidat');
+
+      expect(mockClient.messageFlagsAdd).toHaveBeenCalledWith('1,2,3', ['Loeschkandidat'], {
+        uid: true,
+      });
+    });
+
+    it('should add the given flag for a sequence range string', async () => {
+      mockClient.messageFlagsAdd.mockResolvedValue(true);
+
+      await service.addFlag('INBOX', '1:100', 'Loeschkandidat');
+
+      expect(mockClient.messageFlagsAdd).toHaveBeenCalledWith('1:100', ['Loeschkandidat'], {
+        uid: true,
+      });
     });
 
     it('should release lock even when operation throws', async () => {
@@ -390,7 +410,7 @@ describe('MessageService', () => {
   });
 
   describe('removeFlag', () => {
-    it('should remove the given flag using UID', async () => {
+    it('should remove the given flag for a single UID', async () => {
       mockClient.messageFlagsRemove.mockResolvedValue(true);
 
       await service.removeFlag('INBOX', 123, 'Loeschkandidat');
@@ -399,6 +419,26 @@ describe('MessageService', () => {
         uid: true,
       });
       expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should remove the given flag for multiple UIDs', async () => {
+      mockClient.messageFlagsRemove.mockResolvedValue(true);
+
+      await service.removeFlag('INBOX', [1, 2, 3], 'Loeschkandidat');
+
+      expect(mockClient.messageFlagsRemove).toHaveBeenCalledWith('1,2,3', ['Loeschkandidat'], {
+        uid: true,
+      });
+    });
+
+    it('should remove the given flag for a sequence range string', async () => {
+      mockClient.messageFlagsRemove.mockResolvedValue(true);
+
+      await service.removeFlag('INBOX', '1:100', 'Loeschkandidat');
+
+      expect(mockClient.messageFlagsRemove).toHaveBeenCalledWith('1:100', ['Loeschkandidat'], {
+        uid: true,
+      });
     });
 
     it('should release lock even when operation throws', async () => {
@@ -412,13 +452,29 @@ describe('MessageService', () => {
   });
 
   describe('deleteMessage', () => {
-    it('should delete message by UID', async () => {
+    it('should delete a single message by UID', async () => {
       mockClient.messageDelete.mockResolvedValue(true);
 
       await service.deleteMessage('INBOX', 42);
 
       expect(mockClient.messageDelete).toHaveBeenCalledWith('42', { uid: true });
       expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should delete multiple messages by UID array', async () => {
+      mockClient.messageDelete.mockResolvedValue(true);
+
+      await service.deleteMessage('INBOX', [1, 2, 3]);
+
+      expect(mockClient.messageDelete).toHaveBeenCalledWith('1,2,3', { uid: true });
+    });
+
+    it('should delete messages by sequence range string', async () => {
+      mockClient.messageDelete.mockResolvedValue(true);
+
+      await service.deleteMessage('INBOX', '1:50');
+
+      expect(mockClient.messageDelete).toHaveBeenCalledWith('1:50', { uid: true });
     });
 
     it('should release lock even when delete throws', async () => {
@@ -430,13 +486,29 @@ describe('MessageService', () => {
   });
 
   describe('moveMessage', () => {
-    it('should move message to destination mailbox by UID', async () => {
+    it('should move a single message to destination mailbox by UID', async () => {
       mockClient.messageMove.mockResolvedValue({ path: 'INBOX', destination: 'Archive' });
 
       await service.moveMessage('INBOX', 42, 'Archive');
 
       expect(mockClient.messageMove).toHaveBeenCalledWith('42', 'Archive', { uid: true });
       expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should move multiple messages by UID array', async () => {
+      mockClient.messageMove.mockResolvedValue({ path: 'INBOX', destination: 'Archive' });
+
+      await service.moveMessage('INBOX', [1, 2, 3], 'Archive');
+
+      expect(mockClient.messageMove).toHaveBeenCalledWith('1,2,3', 'Archive', { uid: true });
+    });
+
+    it('should move messages by sequence range string', async () => {
+      mockClient.messageMove.mockResolvedValue({ path: 'INBOX', destination: 'Archive' });
+
+      await service.moveMessage('INBOX', '1:50', 'Archive');
+
+      expect(mockClient.messageMove).toHaveBeenCalledWith('1:50', 'Archive', { uid: true });
     });
 
     it('should release lock even when move throws', async () => {
