@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/oliverlorenz/lib-imap/compare/v1.2.0...v1.3.0) (2026-06-25)
+
+### Features
+
+* support MessageSequence (single UID, array, range) in flag and move/delete methods ([a0dcfa0](https://github.com/oliverlorenz/lib-imap/commit/a0dcfa044d1e67ae07a289b18843333fbc327cf3)), closes [#18](https://github.com/oliverlorenz/lib-imap/issues/18)
+
 ## [1.2.0](https://github.com/oliverlorenz/lib-imap/compare/v1.1.0...v1.2.0) (2026-06-25)
 
 ### Features
