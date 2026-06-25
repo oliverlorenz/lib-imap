@@ -68,6 +68,24 @@ export class MessageService {
     }
   }
 
+  public async addFlag(mailbox: string, uid: number, flag: string): Promise<void> {
+    const lock = await this.client.getMailboxLock(mailbox);
+    try {
+      await this.client.messageFlagsAdd(uid.toString(), [flag], { uid: true });
+    } finally {
+      lock.release();
+    }
+  }
+
+  public async removeFlag(mailbox: string, uid: number, flag: string): Promise<void> {
+    const lock = await this.client.getMailboxLock(mailbox);
+    try {
+      await this.client.messageFlagsRemove(uid.toString(), [flag], { uid: true });
+    } finally {
+      lock.release();
+    }
+  }
+
   public async moveMessage(
     mailbox: string,
     uid: number,
