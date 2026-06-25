@@ -1,6 +1,6 @@
 import type { ImapFlow, SearchObject } from 'imapflow';
 import { MessageMapper } from './message.mapper';
-import type { FetchMessagesOptions, MessageDto } from './message.types';
+import type { FetchMessagesOptions, MessageDto, MessageSequence } from './message.types';
 
 export class MessageService {
   constructor(
@@ -59,28 +59,28 @@ export class MessageService {
     }
   }
 
-  public async deleteMessage(mailbox: string, uid: number): Promise<void> {
+  public async addFlag(mailbox: string, sequence: MessageSequence, flag: string): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
-      await this.client.messageDelete(uid.toString(), { uid: true });
+      await this.client.messageFlagsAdd(this.toSequenceString(sequence), [flag], { uid: true });
     } finally {
       lock.release();
     }
   }
 
-  public async addFlag(mailbox: string, uid: number, flag: string): Promise<void> {
+  public async removeFlag(mailbox: string, sequence: MessageSequence, flag: string): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
-      await this.client.messageFlagsAdd(uid.toString(), [flag], { uid: true });
+      await this.client.messageFlagsRemove(this.toSequenceString(sequence), [flag], { uid: true });
     } finally {
       lock.release();
     }
   }
 
-  public async removeFlag(mailbox: string, uid: number, flag: string): Promise<void> {
+  public async deleteMessage(mailbox: string, sequence: MessageSequence): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
-      await this.client.messageFlagsRemove(uid.toString(), [flag], { uid: true });
+      await this.client.messageDelete(this.toSequenceString(sequence), { uid: true });
     } finally {
       lock.release();
     }
@@ -88,15 +88,23 @@ export class MessageService {
 
   public async moveMessage(
     mailbox: string,
-    uid: number,
+    sequence: MessageSequence,
     destinationMailbox: string,
   ): Promise<void> {
     const lock = await this.client.getMailboxLock(mailbox);
     try {
-      await this.client.messageMove(uid.toString(), destinationMailbox, { uid: true });
+      await this.client.messageMove(this.toSequenceString(sequence), destinationMailbox, {
+        uid: true,
+      });
     } finally {
       lock.release();
     }
+  }
+
+  private toSequenceString(sequence: MessageSequence): string {
+    if (typeof sequence === 'string') return sequence;
+    if (Array.isArray(sequence)) return sequence.join(',');
+    return sequence.toString();
   }
 
   private buildFetchRange(options?: FetchMessagesOptions): SearchObject | string {
