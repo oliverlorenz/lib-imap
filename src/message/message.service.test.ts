@@ -1,4 +1,5 @@
-import { mock } from 'jest-mock-extended';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { mock } from 'vitest-mock-extended';
 import type { ImapFlow, MailboxLockObject } from 'imapflow';
 import { MessageMapper } from './message.mapper';
 import { MessageService } from './message.service';

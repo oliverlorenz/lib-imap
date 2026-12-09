@@ -18,12 +18,14 @@
     "pretty": true,
     "declaration": true,
     "declarationMap": true,
-    "types": ["node", "jest"],
+    "types": ["node"],
     "plugins": [
       {
         "name": "typescript-strict-plugin",
         "paths": ["src"]
       }
     ]
-  }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.test.ts", "node_modules"]
 }
