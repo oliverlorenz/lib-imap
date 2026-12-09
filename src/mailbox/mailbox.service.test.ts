@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { ImapFlow } from 'imapflow';
-import { MailboxMapper } from './mailbox.mapper.js';
-import { MailboxService } from './mailbox.service.js';
+import type { MailboxMapper } from './mailbox.mapper.js';
+import { createMailboxService } from './mailbox.service.js';
+import type { MailboxService } from './mailbox.types.js';
 import { LIST_RESPONSE_INBOX_MOCK, MAILBOX_DTO_INBOX_MOCK } from './mailbox.mocks.js';
 
 describe('MailboxService', () => {
@@ -13,14 +14,17 @@ describe('MailboxService', () => {
   beforeEach(() => {
     mockClient = mock<ImapFlow>();
     mockMapper = mock<MailboxMapper>();
-    service = new MailboxService(mockClient, mockMapper);
+    service = createMailboxService(mockClient, mockMapper);
   });
 
-  describe('create', () => {
-    it('should create a MailboxService instance with the given client', () => {
-      const createdService = MailboxService.create(mockClient);
+  describe('createMailboxService', () => {
+    it('should map mailboxes with the default mapper when none is injected', async () => {
+      mockClient.list.mockResolvedValue([LIST_RESPONSE_INBOX_MOCK]);
+      const serviceWithDefaultMapper = createMailboxService(mockClient);
 
-      expect(createdService).toBeInstanceOf(MailboxService);
+      const result = await serviceWithDefaultMapper.listMailboxes();
+
+      expect(result).toEqual([MAILBOX_DTO_INBOX_MOCK]);
     });
   });
 

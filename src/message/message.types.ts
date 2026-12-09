@@ -42,3 +42,18 @@ export interface FetchMessagesOptions {
   larger?: number;
   smaller?: number;
 }
+
+export interface MessageService {
+  fetchMessages(mailbox: string, options?: FetchMessagesOptions): Promise<MessageDto[] | undefined>;
+  fetchMessagesOrFail(mailbox: string, options?: FetchMessagesOptions): Promise<MessageDto[]>;
+  markMessageAsRead(mailbox: string, sequence: MessageSequence): Promise<void>;
+  markMessageAsUnread(mailbox: string, sequence: MessageSequence): Promise<void>;
+  addFlag(mailbox: string, sequence: MessageSequence, flag: string): Promise<void>;
+  removeFlag(mailbox: string, sequence: MessageSequence, flag: string): Promise<void>;
+  deleteMessage(mailbox: string, sequence: MessageSequence): Promise<void>;
+  moveMessage(
+    mailbox: string,
+    sequence: MessageSequence,
+    destinationMailbox: string,
+  ): Promise<void>;
+}

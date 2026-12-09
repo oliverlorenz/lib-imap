@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { ImapFlow, MailboxLockObject } from 'imapflow';
-import { MessageMapper } from './message.mapper.js';
-import { MessageService } from './message.service.js';
+import type { MessageMapper } from './message.mapper.js';
+import { createMessageService } from './message.service.js';
+import type { MessageService } from './message.types.js';
 import { FETCH_MESSAGE_OBJECT_MOCK, MESSAGE_DTO_MOCK } from './message.mocks.js';
 
 describe('MessageService', () => {
@@ -16,14 +17,17 @@ describe('MessageService', () => {
     mockMapper = mock<MessageMapper>();
     mockLock = mock<MailboxLockObject>();
     mockClient.getMailboxLock.mockResolvedValue(mockLock);
-    service = new MessageService(mockClient, mockMapper);
+    service = createMessageService(mockClient, mockMapper);
   });
 
-  describe('create', () => {
-    it('should create a MessageService instance with the given client', () => {
-      const createdService = MessageService.create(mockClient);
+  describe('createMessageService', () => {
+    it('should map messages with the default mapper when none is injected', async () => {
+      mockClient.fetchAll.mockResolvedValue([FETCH_MESSAGE_OBJECT_MOCK]);
+      const serviceWithDefaultMapper = createMessageService(mockClient);
 
-      expect(createdService).toBeInstanceOf(MessageService);
+      const result = await serviceWithDefaultMapper.fetchMessages('INBOX');
+
+      expect(result).toEqual([MESSAGE_DTO_MOCK]);
     });
   });
 
@@ -534,6 +538,30 @@ describe('MessageService', () => {
 
       await expect(service.moveMessage('INBOX', 42, 'Archive')).rejects.toThrow('Move error');
       expect(mockLock.release).toHaveBeenCalled();
+    });
+  });
+
+  describe('markMessageAsRead with sequences', () => {
+    it('should add the \\Seen flag for an array of UIDs', async () => {
+      await service.markMessageAsRead('INBOX', [1, 2, 3]);
+
+      expect(mockClient.messageFlagsAdd).toHaveBeenCalledWith('1,2,3', ['\\Seen'], { uid: true });
+    });
+
+    it('should add the \\Seen flag for a UID range', async () => {
+      await service.markMessageAsRead('INBOX', '1:5');
+
+      expect(mockClient.messageFlagsAdd).toHaveBeenCalledWith('1:5', ['\\Seen'], { uid: true });
+    });
+  });
+
+  describe('markMessageAsUnread with sequences', () => {
+    it('should remove the \\Seen flag for an array of UIDs', async () => {
+      await service.markMessageAsUnread('INBOX', [4, 5]);
+
+      expect(mockClient.messageFlagsRemove).toHaveBeenCalledWith('4,5', ['\\Seen'], {
+        uid: true,
+      });
     });
   });
 });
