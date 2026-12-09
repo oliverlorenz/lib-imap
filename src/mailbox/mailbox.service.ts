@@ -1,6 +1,6 @@
 import type { ImapFlow } from 'imapflow';
-import { MailboxMapper } from './mailbox.mapper';
-import type { MailboxDto } from './mailbox.types';
+import { MailboxMapper } from './mailbox.mapper.js';
+import type { MailboxDto } from './mailbox.types.js';
 
 export class MailboxService {
   constructor(

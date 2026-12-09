@@ -1,5 +1,5 @@
 import type { FetchMessageObject } from 'imapflow';
-import type { MessageDto } from './message.types';
+import type { MessageDto } from './message.types.js';
 
 export const FETCH_MESSAGE_OBJECT_MOCK: FetchMessageObject = {
   uid: 1,

@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { ImapFlow } from 'imapflow';
-import { MailboxMapper } from './mailbox.mapper';
-import { MailboxService } from './mailbox.service';
-import { LIST_RESPONSE_INBOX_MOCK, MAILBOX_DTO_INBOX_MOCK } from './mailbox.mocks';
+import { MailboxMapper } from './mailbox.mapper.js';
+import { MailboxService } from './mailbox.service.js';
+import { LIST_RESPONSE_INBOX_MOCK, MAILBOX_DTO_INBOX_MOCK } from './mailbox.mocks.js';
 
 describe('MailboxService', () => {
   let mockClient: ReturnType<typeof mock<ImapFlow>>;

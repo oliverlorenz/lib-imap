@@ -1,2 +1,2 @@
-export * from './mailbox';
-export * from './message';
+export * from './mailbox/index.js';
+export * from './message/index.js';

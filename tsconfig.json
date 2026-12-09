@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
-    "target": "es2016" ,
-    "module": "commonjs" ,
+    "target": "es2022" ,
+    "module": "nodenext" ,
+    "moduleResolution": "nodenext" ,
     "rootDir": "./src" ,
     "outDir": "./dist" ,
     "esModuleInterop": true ,
@@ -18,7 +19,6 @@
     "pretty": true,
     "declaration": true,
     "declarationMap": true,
-    "types": ["node"],
     "plugins": [
       {
         "name": "typescript-strict-plugin",

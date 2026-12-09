@@ -1,3 +1,3 @@
-export * from './message.mapper';
-export * from './message.service';
-export * from './message.types';
+export * from './message.mapper.js';
+export * from './message.service.js';
+export * from './message.types.js';

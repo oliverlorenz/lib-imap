@@ -1,5 +1,5 @@
 import type { FetchMessageObject, MessageAddressObject } from 'imapflow';
-import type { EmailAddressDto, MessageDto } from './message.types';
+import type { EmailAddressDto, MessageDto } from './message.types.js';
 
 export class MessageMapper {
   public toMessageDto(fetchMessageObject: FetchMessageObject): MessageDto {
