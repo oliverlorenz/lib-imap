@@ -407,6 +407,23 @@ describe('MessageService', () => {
       await expect(service.addFlag('INBOX', 123, 'Loeschkandidat')).rejects.toThrow('Server error');
       expect(mockLock.release).toHaveBeenCalled();
     });
+
+    it('should reject an empty sequence array and release the lock', async () => {
+      await expect(service.addFlag('INBOX', [], 'Loeschkandidat')).rejects.toThrow(
+        'Message sequence must not be empty',
+      );
+
+      expect(mockClient.messageFlagsAdd).not.toHaveBeenCalled();
+      expect(mockLock.release).toHaveBeenCalled();
+    });
+
+    it('should reject an empty sequence string', async () => {
+      await expect(service.deleteMessage('INBOX', '  ')).rejects.toThrow(
+        'Message sequence must not be empty',
+      );
+
+      expect(mockClient.messageDelete).not.toHaveBeenCalled();
+    });
   });
 
   describe('removeFlag', () => {

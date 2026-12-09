@@ -102,9 +102,11 @@ export class MessageService {
   }
 
   private toSequenceString(sequence: MessageSequence): string {
-    if (typeof sequence === 'string') return sequence;
-    if (Array.isArray(sequence)) return sequence.join(',');
-    return sequence.toString();
+    const sequenceString = Array.isArray(sequence) ? sequence.join(',') : sequence.toString();
+    if (sequenceString.trim() === '') {
+      throw new Error('Message sequence must not be empty');
+    }
+    return sequenceString;
   }
 
   private buildFetchRange(options?: FetchMessagesOptions): SearchObject | string {
