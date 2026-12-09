@@ -60,6 +60,6 @@
     "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "imapflow": "^1.0.182"
+    "imapflow": "^2.12.2"
   }
 }
