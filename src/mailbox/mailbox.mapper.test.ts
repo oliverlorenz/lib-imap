@@ -1,13 +1,9 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { MailboxMapper } from './mailbox.mapper.js';
+import { describe, it, expect } from 'vitest';
+import { mailboxMapper } from './mailbox.mapper.js';
 import { LIST_RESPONSE_INBOX_MOCK, MAILBOX_DTO_INBOX_MOCK } from './mailbox.mocks.js';
 
 describe('MailboxMapper', () => {
-  let mapper: MailboxMapper;
-
-  beforeEach(() => {
-    mapper = new MailboxMapper();
-  });
+  const mapper = mailboxMapper;
 
   describe('toMailboxDto', () => {
     it('should map ListResponse to MailboxDto', () => {

@@ -5,3 +5,8 @@ export interface MailboxDto {
   flags: string[];
   specialUse?: string;
 }
+
+export interface MailboxService {
+  listMailboxes(): Promise<MailboxDto[] | undefined>;
+  listMailboxesOrFail(): Promise<MailboxDto[]>;
+}

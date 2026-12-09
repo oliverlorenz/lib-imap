@@ -1,13 +1,9 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { MessageMapper } from './message.mapper.js';
+import { describe, it, expect } from 'vitest';
+import { messageMapper } from './message.mapper.js';
 import { FETCH_MESSAGE_OBJECT_MOCK, MESSAGE_DTO_MOCK } from './message.mocks.js';
 
 describe('MessageMapper', () => {
-  let mapper: MessageMapper;
-
-  beforeEach(() => {
-    mapper = new MessageMapper();
-  });
+  const mapper = messageMapper;
 
   describe('toMessageDto', () => {
     it('should map FetchMessageObject to MessageDto', () => {
