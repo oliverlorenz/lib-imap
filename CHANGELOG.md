@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/oliverlorenz/lib-imap/compare/v1.3.0...v1.3.1) (2026-12-09)
+
+### Bug Fixes
+
+* package.json license (ISC) contradicts LICENSE file (MIT) ([#54](https://github.com/oliverlorenz/lib-imap/issues/54)) ([072248b](https://github.com/oliverlorenz/lib-imap/commit/072248b888ce5a955f728c4c38734d8821103aa9)), closes [#38](https://github.com/oliverlorenz/lib-imap/issues/38)
+
 ## [1.3.0](https://github.com/oliverlorenz/lib-imap/compare/v1.2.0...v1.3.0) (2026-06-25)
 
 ### Features
