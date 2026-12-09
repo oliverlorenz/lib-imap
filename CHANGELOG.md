@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/oliverlorenz/lib-imap/compare/v1.3.1...v1.3.2) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** bump nodemailer and imapflow ([#28](https://github.com/oliverlorenz/lib-imap/issues/28)) ([36e9353](https://github.com/oliverlorenz/lib-imap/commit/36e9353deea25d7f17b59fd9e01bcdaa64c23ca2))
+* reject empty message sequences instead of sending an invalid IMAP command ([#64](https://github.com/oliverlorenz/lib-imap/issues/64)) ([744626b](https://github.com/oliverlorenz/lib-imap/commit/744626b4f98e7aab6f160bd79bfd190ed094ce6c)), closes [#43](https://github.com/oliverlorenz/lib-imap/issues/43)
+
 ## [1.3.1](https://github.com/oliverlorenz/lib-imap/compare/v1.3.0...v1.3.1) (2026-12-09)
 
 ### Bug Fixes
