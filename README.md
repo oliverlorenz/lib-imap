@@ -16,8 +16,10 @@ Typed, promise-based helpers on top of [imapflow](https://github.com/postalsys/i
 To install lib-imap, use npm (the package is published to the GitHub npm registry):
 
 ```bash
-npm install @oliverlorenz/lib-imap
+npm install @oliverlorenz/lib-imap imapflow
 ```
+
+`imapflow` (`^1.0.182` or `^2.0.0`) is a peer dependency: you create the client, so you install it.
 
 ## Usage
 
@@ -78,6 +80,11 @@ await service.removeFlag('INBOX', '1:100', 'Loeschkandidat');
 await service.deleteMessage('INBOX', [1, 2, 3]);
 await service.moveMessage('INBOX', '1:50', 'Archive');
 ```
+
+## Migrating from 2.x to 3.0
+
+- **`imapflow` is a peer dependency:** install it yourself (`npm install imapflow`). Versions `^1.0.182` and `^2.0.0` are supported. This guarantees that the client you pass in is the same one the library was built against.
+- `MessageDto.date` is always a `Date` now, even if imapflow 2 returns the envelope date as a string.
 
 ## Migrating from 1.x to 2.0
 

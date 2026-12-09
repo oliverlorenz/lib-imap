@@ -12,6 +12,17 @@ describe('MessageMapper', () => {
       expect(result).toEqual(MESSAGE_DTO_MOCK);
     });
 
+    it('should convert a date string of the envelope to a Date', () => {
+      const message = {
+        ...FETCH_MESSAGE_OBJECT_MOCK,
+        envelope: { ...FETCH_MESSAGE_OBJECT_MOCK.envelope, date: '2024-01-15T10:00:00Z' },
+      };
+
+      const result = mapper.toMessageDto(message);
+
+      expect(result.date).toEqual(new Date('2024-01-15T10:00:00Z'));
+    });
+
     it('should set seen to true when \\Seen flag is present', () => {
       const message = { ...FETCH_MESSAGE_OBJECT_MOCK, flags: new Set(['\\Seen']) };
 

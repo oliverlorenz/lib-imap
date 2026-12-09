@@ -130,6 +130,8 @@ src/<domain>/
 
 Services are plain objects created by a factory: `createMessageService(client: ImapFlow, mapper?)` and `createMailboxService(client: ImapFlow, mapper?)`. The `ImapFlow` client and the mapper are injected, never created inside. Service interfaces (`MessageService`, `MailboxService`) live in the `*.types.ts` files. Always acquire a mailbox lock via `client.getMailboxLock()` before message operations and release it in a `finally` block (the internal `withMailboxLock` helper does this).
 
+`imapflow` is a `peerDependency` (plus devDependency): consumers create and pass in the client, so there must be exactly one copy. Never rely on `instanceof` for imapflow classes, and keep imapflow out of the Dependabot auto-merge (`ci.yml`): every bump needs a manual compatibility check of the peer range.
+
 ### Deliberate deviations from the template
 
 * The template's `CLAUDE.md` still describes services as classes with `static createInstance`; this library follows the "plain objects and functions, avoid classes" principle instead (factories, see above).
