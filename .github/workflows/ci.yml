@@ -177,6 +177,7 @@ jobs:
           (steps.meta.outputs.update-type == 'version-update:semver-major' &&
           steps.meta.outputs.package-ecosystem == 'npm_and_yarn' &&
           steps.meta.outputs.dependency-type == 'direct:development' &&
+          !contains(steps.meta.outputs.dependency-names, 'imapflow') &&
           !contains(steps.meta.outputs.dependency-names, 'semantic-release') &&
           !contains(steps.meta.outputs.dependency-names, 'conventional-changelog'))
         # CI already passed, so merge directly. `--auto` only works with branch
