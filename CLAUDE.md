@@ -74,8 +74,8 @@
 ## Testing Principles
 
 * The codebase should strive for **close to 100% test coverage**.
-* Use **Jest** as the testing framework.
-* To mock dependencies, use mock<T>() from 'jest-mock-extended'.
+* Use **Vitest** as the testing framework (`import { describe, it, expect, vi } from 'vitest'`, no globals).
+* To mock dependencies, use mock<T>() from 'vitest-mock-extended'.
 * Tests should be **deterministic** and **isolated**. No reliance on external systems or state.
 * Follow the **Arrange-Act-Assert (AAA)** pattern in tests for clarity.
 * Each test should focus on **one behavior** or **one aspect** of the functionality.
@@ -118,14 +118,42 @@ Each domain folder follows this pattern:
 ```text
 src/<domain>/
 ├── <domain>.types.ts        # DTOs and option interfaces
-├── <domain>.mapper.ts       # Maps imapflow raw types → DTOs
+├── <domain>.mapper.ts       # Plain-object mapper: imapflow raw types → DTOs
 ├── <domain>.mapper.test.ts  # Mapper unit tests
 ├── <domain>.mocks.ts        # Shared mock data for tests
-├── <domain>.service.ts      # Business logic (OrFail variants)
+├── <domain>.service.ts      # create<Domain>Service factory (base + OrFail variants)
 ├── <domain>.service.test.ts # Service unit tests
 └── index.ts                 # Barrel export
 ```
 
 ### Dependency: imapflow
 
-Services receive an `ImapFlow` client instance via constructor injection. Use `static create(client: ImapFlow)` as the factory method. Always acquire a mailbox lock via `client.getMailboxLock()` before message operations, and release it in a `finally` block.
+Services are plain objects created by a factory: `createMessageService(client: ImapFlow, mapper?)` and `createMailboxService(client: ImapFlow, mapper?)`. The `ImapFlow` client and the mapper are injected, never created inside. Service interfaces (`MessageService`, `MailboxService`) live in the `*.types.ts` files. Always acquire a mailbox lock via `client.getMailboxLock()` before message operations and release it in a `finally` block (the internal `withMailboxLock` helper does this).
+
+### Deliberate deviations from the template
+
+* The template's `CLAUDE.md` still describes services as classes with `static createInstance`; this library follows the "plain objects and functions, avoid classes" principle instead (factories, see above).
+* Release tags keep the semantic-release default `v` prefix (`v1.3.2`); the template does not set `tagFormat` either.
+
+## Commands
+
+```bash
+npm test              # build + vitest with coverage (also runs on pre-push)
+npm run build         # tsc compile → dist/
+npm run lint          # eslint, prettier, types, knip, markdown, readme, publint
+npm run lint:attw     # are-the-types-wrong (needs dist/)
+npm run lint:audit    # audit-ci — high-severity vulnerabilities in runtime dependencies
+npm run check:all     # run all git hooks locally
+```
+
+Git hooks: pre-commit runs `lint:eslint && lint:prettier`; pre-push runs lint and the full test suite.
+
+## ESM
+
+The package is ESM-only (`"type": "module"`, `exports` map). Relative imports need the `.js` suffix, directory imports need `/index.js`.
+
+## Release & versioning
+
+Releases are fully automated via `semantic-release` after every successful CI run on `main`. All PRs are squash-merged, so **the PR title is the release signal**: `feat:` → minor, `fix:`/`perf:`/`revert:` → patch, `feat!:` or `BREAKING CHANGE:` → major; `refactor`, `docs`, `chore`, `ci`, `test`, `build` do not release. For breaking changes fill in the "Breaking changes" section of the PR template with migration instructions.
+
+Do not change `version` in `package.json` (it stays `0.0.0-semantically-released`) and do not create a `CHANGELOG.md`: release notes live in GitHub Releases.
