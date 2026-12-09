@@ -95,21 +95,21 @@
 
 ## Documentation instructions
 
-- All documentation is in README.md. It contains:
-  - Summary description of the library
-  - Raw Listing of features
-  - Installation
-  - Some basic usage examples
-  - Refer to API in /docs/api
+* All documentation is in README.md. It contains:
+  * Summary description of the library
+  * Raw Listing of features
+  * Installation
+  * Some basic usage examples
+  * Refer to API in /docs/api
 
 ## Project Structure
 
 ### Root Directory
 
-- [README.md](mdc:readme.md) - Project documentation and usage instructions
-- [/src](mdc:src) - Source code directory
-- [/src/<ENTITY_SERVICE_NAME>.service.ts](mdc:src%2Fservice_name.service.ts) - Service implementation
-- [/src/<ENTITY_SERVICE_NAME>.service.test.ts](mdc:src%2Fservice_name.service.test.ts) - Service unit tests
-- [/src/<ENTITY_REPOSITORY_NAME>.repository.ts](mdc:src%2Frepository_name.repository.ts) - Repository implementation
-- [/src/<ENTITY_REPOSITORY_NAME>.repository.test.ts](mdc:src%2Frepository_name
-- [/src/<ENTITY>.types.ts](mdc:src%2Fddd.types.ts) - Domain entities, value objects, and types
+* [README.md](mdc:readme.md) - Project documentation and usage instructions
+* [/src](mdc:src) - Source code directory
+* [/src/<ENTITY_SERVICE_NAME>.service.ts](mdc:src%2Fservice_name.service.ts) - Service implementation
+* [/src/<ENTITY_SERVICE_NAME>.service.test.ts](mdc:src%2Fservice_name.service.test.ts) - Service unit tests
+* [/src/<ENTITY_REPOSITORY_NAME>.repository.ts](mdc:src%2Frepository_name.repository.ts) - Repository implementation
+* [/src/<ENTITY_REPOSITORY_NAME>.repository.test.ts](mdc:src%2Frepository_name
+* [/src/<ENTITY>.types.ts](mdc:src%2Fddd.types.ts) - Domain entities, value objects, and types
