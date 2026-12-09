@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { MailboxMapper } from './mailbox.mapper';
-import { LIST_RESPONSE_INBOX_MOCK, MAILBOX_DTO_INBOX_MOCK } from './mailbox.mocks';
+import { MailboxMapper } from './mailbox.mapper.js';
+import { LIST_RESPONSE_INBOX_MOCK, MAILBOX_DTO_INBOX_MOCK } from './mailbox.mocks.js';
 
 describe('MailboxMapper', () => {
   let mapper: MailboxMapper;

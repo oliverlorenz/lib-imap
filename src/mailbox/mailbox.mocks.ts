@@ -1,5 +1,5 @@
 import type { ListResponse } from 'imapflow';
-import type { MailboxDto } from './mailbox.types';
+import type { MailboxDto } from './mailbox.types.js';
 
 export const LIST_RESPONSE_INBOX_MOCK: ListResponse = {
   path: 'INBOX',

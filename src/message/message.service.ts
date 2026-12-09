@@ -1,6 +1,6 @@
 import type { ImapFlow, SearchObject } from 'imapflow';
-import { MessageMapper } from './message.mapper';
-import type { FetchMessagesOptions, MessageDto, MessageSequence } from './message.types';
+import { MessageMapper } from './message.mapper.js';
+import type { FetchMessagesOptions, MessageDto, MessageSequence } from './message.types.js';
 
 export class MessageService {
   constructor(

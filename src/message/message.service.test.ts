@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mock } from 'vitest-mock-extended';
 import type { ImapFlow, MailboxLockObject } from 'imapflow';
-import { MessageMapper } from './message.mapper';
-import { MessageService } from './message.service';
-import { FETCH_MESSAGE_OBJECT_MOCK, MESSAGE_DTO_MOCK } from './message.mocks';
+import { MessageMapper } from './message.mapper.js';
+import { MessageService } from './message.service.js';
+import { FETCH_MESSAGE_OBJECT_MOCK, MESSAGE_DTO_MOCK } from './message.mocks.js';
 
 describe('MessageService', () => {
   let mockClient: ReturnType<typeof mock<ImapFlow>>;

@@ -1,3 +1,3 @@
-export * from './mailbox.mapper';
-export * from './mailbox.service';
-export * from './mailbox.types';
+export * from './mailbox.mapper.js';
+export * from './mailbox.service.js';
+export * from './mailbox.types.js';
