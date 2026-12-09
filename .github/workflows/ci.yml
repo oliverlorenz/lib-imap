@@ -25,6 +25,7 @@ jobs:
       pull-requests: read
     outputs:
       src: ${{ github.event_name == 'push' && 'true' || steps.filter.outputs.src }}
+      docs: ${{ github.event_name == 'push' && 'true' || steps.filter.outputs.docs }}
       deps: ${{ github.event_name == 'push' && 'true' || steps.filter.outputs.deps }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -45,6 +46,13 @@ jobs:
               - 'package.json'
               - 'package-lock.json'
               - '.nvmrc'
+            docs:
+              - '*.md'
+              - 'scripts/lint-readme.mjs'
+              - '.github/workflows/**'
+              - '.markdownlint.json'
+              - 'package.json'
+              - 'package-lock.json'
             deps:
               - 'package.json'
               - 'package-lock.json'
@@ -63,6 +71,29 @@ jobs:
           - eslint
           - prettier
           - types
+          - knip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - name: Configure npm to use GitHub Package Registry
+        run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
+      - run: npm ci
+      - run: npm run lint:${{ matrix.linter }}
+
+  lint-docs:
+    name: lint / ${{ matrix.linter }}
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        linter:
+          - md
+          - readme
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -89,6 +120,8 @@ jobs:
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
       - run: npm ci
       - run: npm test
+      - name: Check package types (attw)
+        run: npm run lint:attw
 
   package-quality:
     name: Package quality
@@ -105,11 +138,14 @@ jobs:
         run: echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" > ~/.npmrc
       - run: npm ci
       - run: npm run build
+      - run: npm run lint:publint
+      - name: Audit dependencies
+        run: npm run lint:audit
 
   ci-result:
     name: CI result
     if: always()
-    needs: [changes, lint-code, test, package-quality]
+    needs: [changes, lint-code, lint-docs, test, package-quality]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job failed or was cancelled

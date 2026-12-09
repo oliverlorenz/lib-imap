@@ -95,27 +95,27 @@
 
 ## Documentation instructions
 
-- All documentation is in README.md. It contains:
-  - Summary description of the library
-  - Raw Listing of features
-  - Installation
-  - Some basic usage examples
-  - Refer to API in /docs/api
+* All documentation is in README.md. It contains:
+  * Summary description of the library
+  * Raw Listing of features
+  * Installation
+  * Some basic usage examples
+  * Refer to API in /docs/api
 
 ## Project Structure
 
 ### Root Directory
 
-- [README.md](README.md) - Project documentation and usage instructions
-- [/src](src) - Source code directory
-- [/src/mailbox/](src/mailbox/) - Mailbox domain (list IMAP folders)
-- [/src/message/](src/message/) - Message domain (fetch, flag, delete, move messages)
+* [README.md](README.md) - Project documentation and usage instructions
+* [/src](src) - Source code directory
+* [/src/mailbox/](src/mailbox/) - Mailbox domain (list IMAP folders)
+* [/src/message/](src/message/) - Message domain (fetch, flag, delete, move messages)
 
 ### Domain Module Layout
 
 Each domain folder follows this pattern:
 
-```
+```text
 src/<domain>/
 ├── <domain>.types.ts        # DTOs and option interfaces
 ├── <domain>.mapper.ts       # Maps imapflow raw types → DTOs
